@@ -1,0 +1,4 @@
+flask>=3.0,<4
+gunicorn>=22.0
+markdown>=3.6
+nh3>=0.2.18

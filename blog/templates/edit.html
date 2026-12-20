@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ 'Editar post' if p and p.slug is defined else 'Novo post' }}</h1>
+<form method="post" class="stack">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <label>Título<input name="title" required maxlength="150" value="{{ p.title if p else '' }}"></label>
+  <label>Texto (Markdown)<textarea name="body" rows="20" required>{{ p.body if p else '' }}</textarea></label>
+  <button>Publicar</button>
+</form>
+{% endblock %}

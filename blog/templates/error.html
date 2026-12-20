@@ -1,0 +1,2 @@
+{% extends "base.html" %}
+{% block content %}<h1>{{ e.code }}</h1><p>{{ 'Página não encontrada.' if e.code == 404 else 'Não permitido.' if e.code == 403 else 'Requisição inválida.' }}</p>{% endblock %}

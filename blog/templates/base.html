@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{{ blog_name }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header><a class="brand" href="{{ url_for('index') }}">{{ blog_name }}</a>
+<nav>{% if user %}
+<a href="{{ url_for('new_post') }}">Escrever</a>
+<a href="{{ url_for('author', username=user.username) }}">@{{ user.username }}</a>
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="link">Sair</button></form>
+{% else %}<a href="{{ url_for('login') }}">Entrar</a>{% if allow_reg %}<a href="{{ url_for('register') }}">Cadastrar</a>{% endif %}{% endif %}
+</nav></header>
+<main>{% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+{% block content %}{% endblock %}</main>
+<footer>{{ blog_name }}</footer>
+</body></html>

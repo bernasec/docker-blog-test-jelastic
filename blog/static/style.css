@@ -1,0 +1,23 @@
+:root{--bg:#fff;--fg:#1d1d1f;--mut:#6b7280;--ac:#c1121f;--bd:#e5e7eb}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--fg:#e8e8e8;--mut:#9ca3af;--ac:#ff6b6b;--bd:#2a2a2a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.7 Georgia,'Times New Roman',serif}
+header,main,footer{max-width:720px;margin:0 auto;padding:1rem 1.2rem}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bd);font-family:system-ui,sans-serif}
+.brand{font-weight:700;font-size:1.3rem;color:var(--fg);text-decoration:none}
+nav{display:flex;gap:1rem;align-items:center;font-size:.95rem}nav form,.actions form{display:inline;margin:0}
+a{color:var(--ac)}h1{line-height:1.2}h2{margin:0}h2 a{text-decoration:none}
+.item{padding:1.2rem 0;border-bottom:1px solid var(--bd)}.item p{margin:.4rem 0}
+.meta{color:var(--mut);font:.85rem system-ui,sans-serif}
+.body img{max-width:100%}.body pre{background:var(--bd);padding:1rem;overflow:auto;border-radius:6px;font-size:.85rem}
+.body code{font-size:.9em}.body blockquote{border-left:3px solid var(--ac);margin-left:0;padding-left:1rem;color:var(--mut)}
+.body table{border-collapse:collapse}.body td,.body th{border:1px solid var(--bd);padding:.3rem .6rem}
+.stack{display:flex;flex-direction:column;gap:1rem;font-family:system-ui,sans-serif}
+label{display:flex;flex-direction:column;gap:.3rem;font-size:.9rem}
+input,textarea{font:inherit;padding:.6rem;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg)}
+textarea{font-family:ui-monospace,monospace;font-size:.9rem}
+button{font:600 1rem system-ui,sans-serif;padding:.6rem 1.2rem;border:0;border-radius:6px;background:var(--ac);color:#fff;cursor:pointer;align-self:flex-start}
+button.link{background:none;color:var(--ac);padding:0;font-weight:400;font-size:inherit}.danger{color:#b91c1c}
+.flash{background:var(--bd);padding:.6rem 1rem;border-radius:6px;font:.9rem system-ui,sans-serif}
+.actions{display:flex;gap:1rem;margin-top:2rem;font-family:system-ui,sans-serif;font-size:.9rem}
+.pager{justify-content:space-between;padding-top:1.5rem}footer{color:var(--mut);font:.8rem system-ui,sans-serif;text-align:center}

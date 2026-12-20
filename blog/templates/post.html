@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ p.title }} · {{ blog_name }}{% endblock %}
+{% block content %}
+<article>
+  <h1>{{ p.title }}</h1>
+  <p class="meta">por <a href="{{ url_for('author', username=p.username) }}">{{ p.username }}</a> · {{ p.created_at|datefmt }}{% if p.updated_at != p.created_at %} (editado em {{ p.updated_at|datefmt }}){% endif %}</p>
+  <div class="body">{{ p.body|md }}</div>
+  {% if user and user.id == p.user_id %}
+  <div class="actions">
+    <a href="{{ url_for('edit_post', slug=p.slug) }}">Editar</a>
+    <form method="post" action="{{ url_for('delete_post', slug=p.slug) }}" onsubmit="return confirm('Apagar este post?')">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="link danger">Apagar</button>
+    </form>
+  </div>{% endif %}
+</article>
+{% endblock %}

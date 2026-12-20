@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+{% if heading %}<h1>{{ heading }}</h1>{% endif %}
+{% for p in posts %}
+<article class="item">
+  <h2><a href="{{ url_for('post', slug=p.slug) }}">{{ p.title }}</a></h2>
+  <p class="meta">por <a href="{{ url_for('author', username=p.username) }}">{{ p.username }}</a> · {{ p.created_at|datefmt }}</p>
+  <p>{{ p.body|excerpt }}</p>
+</article>
+{% else %}<p>Nenhum post ainda.</p>{% endfor %}
+{% if pages > 1 %}<nav class="pager">
+  {% if page > 1 %}<a href="?page={{ page - 1 }}">← Mais novos</a>{% endif %}
+  <span>{{ page }} / {{ pages }}</span>
+  {% if page < pages %}<a href="?page={{ page + 1 }}">Mais antigos →</a>{% endif %}
+</nav>{% endif %}
+{% endblock %}
